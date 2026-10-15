@@ -22,6 +22,7 @@ const timeoutFields = [
   { key: 'refresh_stamina_timeout_minutes', label: '星铁刷体力' },
   { key: 'simulated_universe_timeout_minutes', label: '星铁模拟宇宙' },
   { key: 'farming_timeout_minutes', label: '星铁锄大地' },
+  { key: 'currency_wars_timeout_minutes', label: '星铁货币战争' },
   { key: 'better_gi_timeout_minutes', label: '原神一条龙' },
   { key: 'better_gi_scheduler_timeout_minutes', label: '原神调度器' },
   { key: 'zzzod_timeout_minutes', label: '绝区零一条龙' },

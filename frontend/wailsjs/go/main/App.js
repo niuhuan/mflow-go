@@ -26,8 +26,8 @@ export function CloseGame() {
   return window['go']['main']['App']['CloseGame']();
 }
 
-export function CurrencyWars(arg1) {
-  return window['go']['main']['App']['CurrencyWars'](arg1);
+export function CurrencyWars() {
+  return window['go']['main']['App']['CurrencyWars']();
 }
 
 export function CloseGi() {

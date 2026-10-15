@@ -146,12 +146,11 @@ const blockDefs = [
   },
   {
     type: 'currency_wars',
-    message0: '星铁货币战争 超时 %1 分钟',
-    args0: [{ type: 'field_number', name: 'TIMEOUT_MINUTES', value: 100, min: 1 }],
+    message0: '星铁货币战争',
     previousStatement: null,
     nextStatement: null,
     colour: 230,
-    tooltip: '执行三月七小助手 currencywars 命令',
+    tooltip: '执行三月七小助手 currencywars 命令（超时见设置）',
     helpUrl: '',
   },
   {

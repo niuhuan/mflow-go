@@ -77,12 +77,13 @@ func (r *Runner) Farming() error {
 	return r.runM7fCommand("fight", 360)
 }
 
-// CurrencyWars 执行星铁货币战争；timeoutMinutes 为 0 时使用 100 分钟。
-func (r *Runner) CurrencyWars(timeoutMinutes uint64) error {
-	if timeoutMinutes == 0 {
-		timeoutMinutes = 100
+func (r *Runner) CurrencyWars() error {
+	cfg, _ := loadCfg()
+	timeout := cfg.CurrencyWarsTimeoutMinutes
+	if timeout == 0 {
+		timeout = 100
 	}
-	return r.runM7fCommand("currencywars", timeoutMinutes)
+	return r.runM7fCommand("currencywars", timeout)
 }
 
 func (r *Runner) CloseGame() error {

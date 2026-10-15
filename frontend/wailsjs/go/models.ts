@@ -16,6 +16,7 @@ export namespace config {
 	    refresh_stamina_timeout_minutes: number;
 	    simulated_universe_timeout_minutes: number;
 	    farming_timeout_minutes: number;
+	    currency_wars_timeout_minutes: number;
 	    better_gi_timeout_minutes: number;
 	    better_gi_scheduler_timeout_minutes: number;
 	    zzzod_timeout_minutes: number;
@@ -42,6 +43,7 @@ export namespace config {
 	        this.refresh_stamina_timeout_minutes = source["refresh_stamina_timeout_minutes"];
 	        this.simulated_universe_timeout_minutes = source["simulated_universe_timeout_minutes"];
 	        this.farming_timeout_minutes = source["farming_timeout_minutes"];
+	        this.currency_wars_timeout_minutes = source["currency_wars_timeout_minutes"];
 	        this.better_gi_timeout_minutes = source["better_gi_timeout_minutes"];
 	        this.better_gi_scheduler_timeout_minutes = source["better_gi_scheduler_timeout_minutes"];
 	        this.zzzod_timeout_minutes = source["zzzod_timeout_minutes"];

@@ -26,6 +26,7 @@ type BackendConfig struct {
 	RefreshStaminaTimeoutMinutes    uint64 `json:"refresh_stamina_timeout_minutes"`
 	SimulatedUniverseTimeoutMinutes uint64 `json:"simulated_universe_timeout_minutes"`
 	FarmingTimeoutMinutes           uint64 `json:"farming_timeout_minutes"`
+	CurrencyWarsTimeoutMinutes      uint64 `json:"currency_wars_timeout_minutes"`
 	BetterGiTimeoutMinutes          uint64 `json:"better_gi_timeout_minutes"`
 	BetterGiSchedulerTimeoutMinutes uint64 `json:"better_gi_scheduler_timeout_minutes"`
 	ZzzodTimeoutMinutes             uint64 `json:"zzzod_timeout_minutes"`
@@ -45,6 +46,7 @@ func Default() BackendConfig {
 		RefreshStaminaTimeoutMinutes:    60,
 		SimulatedUniverseTimeoutMinutes: 120,
 		FarmingTimeoutMinutes:           360,
+		CurrencyWarsTimeoutMinutes:      100,
 		BetterGiTimeoutMinutes:          60,
 		BetterGiSchedulerTimeoutMinutes: 300,
 		ZzzodTimeoutMinutes:             60,
