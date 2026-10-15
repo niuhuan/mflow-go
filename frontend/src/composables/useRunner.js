@@ -105,6 +105,11 @@ export function useRunner(getWorkspace, log) {
     w.refreshStamina = call(() => '执行星铁刷体力...', backend.refreshStamina, 'script');
     w.simulatedUniverse = call(() => '执行星铁模拟宇宙...', backend.simulatedUniverse, 'script');
     w.farming = call(() => '执行星铁锄大地...', backend.farming, 'script');
+    w.currencyWars = call(
+      (m) => `执行星铁货币战争（超时 ${m} 分钟）...`,
+      backend.currencyWars,
+      'script'
+    );
     w.closeGame = call(() => '关闭星铁...', backend.closeGame, 'script');
     w.clearHsrReg = call(() => '清除星铁注册表...', backend.clearHsrReg, 'script');
 

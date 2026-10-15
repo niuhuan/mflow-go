@@ -47,6 +47,11 @@ javascriptGenerator.forBlock['farming'] = function () {
   return 'await window.farming();\n';
 };
 
+javascriptGenerator.forBlock['currency_wars'] = function (block) {
+  const timeoutMinutes = block.getFieldValue('TIMEOUT_MINUTES');
+  return `await window.currencyWars(${timeoutMinutes});\n`;
+};
+
 javascriptGenerator.forBlock['close_game'] = function () {
   return 'await window.closeGame();\n';
 };

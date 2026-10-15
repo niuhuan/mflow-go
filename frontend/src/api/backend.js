@@ -39,6 +39,7 @@ export const backend = {
   refreshStamina: () => App.RefreshStamina(),
   simulatedUniverse: () => App.SimulatedUniverse(),
   farming: () => App.Farming(),
+  currencyWars: (timeoutMinutes) => App.CurrencyWars(timeoutMinutes),
   closeGame: () => App.CloseGame(),
   clearHsrReg: () => App.ClearHsrReg(),
   runM7Launcher: () => App.RunM7Launcher(),

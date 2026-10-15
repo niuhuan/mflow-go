@@ -17,6 +17,9 @@ export const toolboxXml = `
       <block type="refresh_stamina"></block>
       <block type="simulated_universe"></block>
       <block type="farming"></block>
+      <block type="currency_wars">
+        <field name="TIMEOUT_MINUTES">100</field>
+      </block>
       <block type="close_game"></block>
     </category>
     <category name="原神" colour="40">

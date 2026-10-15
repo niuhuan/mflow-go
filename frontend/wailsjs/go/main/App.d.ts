@@ -14,6 +14,8 @@ export function ClearZzzReg():Promise<void>;
 
 export function CloseGame():Promise<void>;
 
+export function CurrencyWars(arg1:number):Promise<void>;
+
 export function CloseGi():Promise<void>;
 
 export function CloseZzz():Promise<void>;

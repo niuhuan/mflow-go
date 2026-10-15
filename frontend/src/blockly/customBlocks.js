@@ -11,6 +11,7 @@ const GAME_OF = {
   refresh_stamina: 'star',
   simulated_universe: 'star',
   farming: 'star',
+  currency_wars: 'star',
   close_game: 'star',
   clear_hsr_reg: 'star',
   // 原神
@@ -141,6 +142,16 @@ const blockDefs = [
     nextStatement: null,
     colour: 230,
     tooltip: '执行锄大地流程',
+    helpUrl: '',
+  },
+  {
+    type: 'currency_wars',
+    message0: '星铁货币战争 超时 %1 分钟',
+    args0: [{ type: 'field_number', name: 'TIMEOUT_MINUTES', value: 100, min: 1 }],
+    previousStatement: null,
+    nextStatement: null,
+    colour: 230,
+    tooltip: '执行三月七小助手 currencywars 命令',
     helpUrl: '',
   },
   {
