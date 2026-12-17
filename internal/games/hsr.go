@@ -17,6 +17,27 @@ const (
 	hsrRegKey   = `HKEY_CURRENT_USER\SOFTWARE\miHoYo\崩坏：星穹铁道`
 )
 
+func m7ConfigPath(m7Path string) string {
+	return filepath.Join(m7Path, "userdata", "config.yaml")
+}
+
+func m7LegacyConfigPath(m7Path string) string {
+	return filepath.Join(m7Path, "config.yaml")
+}
+
+// resolveM7ConfigSource 导出时读取当前配置：优先 userdata，兼容旧版根目录。
+func resolveM7ConfigSource(m7Path string) (string, error) {
+	current := m7ConfigPath(m7Path)
+	if _, err := os.Stat(current); err == nil {
+		return current, nil
+	}
+	legacy := m7LegacyConfigPath(m7Path)
+	if _, err := os.Stat(legacy); err == nil {
+		return legacy, nil
+	}
+	return current, fmt.Errorf("找不到配置文件（已尝试 userdata/config.yaml 与 config.yaml）")
+}
+
 // runM7fCommand 运行三月七小助手命令并在超时后强制结束。
 func (r *Runner) runM7fCommand(command string, timeoutMinutes uint64) error {
 	cfg, err := loadCfg()
@@ -140,7 +161,11 @@ func (r *Runner) LoadAccount(name string) error {
 		return err
 	}
 	accountFolder := filepath.Join(cfg.M7Path, "m7f_accounts", name)
-	if err := copyFile(filepath.Join(accountFolder, "config.yaml"), filepath.Join(cfg.M7Path, "config.yaml")); err != nil {
+	dst := m7ConfigPath(cfg.M7Path)
+	if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
+		return fmt.Errorf("创建配置目录失败: %w", err)
+	}
+	if err := copyFile(filepath.Join(accountFolder, "config.yaml"), dst); err != nil {
 		return fmt.Errorf("复制配置文件失败: %w", err)
 	}
 	return sysutil.ImportReg(filepath.Join(accountFolder, "account.reg"))
@@ -165,7 +190,11 @@ func (r *Runner) ExportAccount(accountName, username, password string) error {
 	if err := sysutil.ExportReg(hsrRegKey, regPath); err != nil {
 		return err
 	}
-	if err := copyFile(filepath.Join(cfg.M7Path, "config.yaml"), filepath.Join(accountFolder, "config.yaml")); err != nil {
+	src, err := resolveM7ConfigSource(cfg.M7Path)
+	if err != nil {
+		return err
+	}
+	if err := copyFile(src, filepath.Join(accountFolder, "config.yaml")); err != nil {
 		return fmt.Errorf("复制配置文件失败: %w", err)
 	}
 	return nil
@@ -175,6 +204,9 @@ func copyFile(src, dst string) error {
 	data, err := os.ReadFile(src)
 	if err != nil {
 		return err
+	}
+	if dir := filepath.Dir(dst); dir != "" {
+		_ = os.MkdirAll(dir, 0o755)
 	}
 	return os.WriteFile(dst, data, 0o644)
 }
